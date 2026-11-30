@@ -2690,9 +2690,9 @@ function App(){
               <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3">
                 <h2 className="font-bold text-amber-400 mb-2"> Griffins - No Climb!</h2>
                 <ul className="text-xs space-y-1.5">
-                  <li>- Cannot climb -> primary FUEL scorer</li>
+                  <li>- Cannot climb -&gt; primary FUEL scorer</li>
                   <li>- Preload up to 8 balls | start anywhere in your alliance zone</li>
-                  <li>- Win AUTO -> opponent HUB inactive first in SHIFT 1</li>
+                  <li>- Win AUTO -&gt; opponent HUB inactive first in SHIFT 1</li>
                   <li>- Keep shooting in END GAME while partners climb</li>
                   <li>- Partners need 50+ climb pts for TRAVERSAL RP (e.g. 2xL2 + L1)</li>
                 </ul>
@@ -2731,7 +2731,7 @@ function App(){
                 <span className="bg-green-500/30 px-2 py-1 rounded">SHIFTS x4 (25s)</span>
                 <span className="bg-red-500/30 px-2 py-1 rounded">END GAME 30s</span>
               </div>
-              <p className="text-xs text-slate-400">Win AUTO -> their HUB inactive in SHIFT 1. HUBs alternate. Both active in END GAME.</p>
+              <p className="text-xs text-slate-400">Win AUTO -&gt; their HUB inactive in SHIFT 1. HUBs alternate. Both active in END GAME.</p>
             </div>
             <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-3">
               <div className="grid grid-cols-2 gap-3 text-xs">
@@ -3138,7 +3138,7 @@ function App(){
                   <span className="text-red-400 font-black text-lg">0 pts</span>
                 </div>
                 <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg p-2 text-xs text-amber-300">
-                   Win AUTO -> opponent HUB inactive in SHIFT 1. Then HUBs alternate every 25s. Both active in END GAME.
+                   Win AUTO -&gt; opponent HUB inactive in SHIFT 1. Then HUBs alternate every 25s. Both active in END GAME.
                 </div>
               </div>
             </div>

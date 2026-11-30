@@ -10,21 +10,25 @@
     <script>
       window.react = window.React;
     </script>
-    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
     <script src="https://unpkg.com/lucide-react@0.383.0/dist/umd/lucide-react.js"></script>
     <style>
       body { margin: 0; background: #0f172a; }
       .home-back{position:fixed;top:10px;right:10px;z-index:9999;font:600 12px system-ui,-apple-system,sans-serif;background:#c79a2f;color:#231900;text-decoration:none;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
       .home-back:hover{filter:brightness(1.06)}
+      /* On narrow screens the app header reaches the viewport edge, so a fixed pill would cover it.
+         Fall back to an in-flow strip above the app. */
+      @media (max-width: 900px) {
+        .home-back{position:static;display:block;width:fit-content;margin:8px 12px 0 auto}
+      }
     </style>
   </head>
   <body>
     <a class="home-back" href="/" title="Back to griffins1884.org">← griffins1884.org</a>
     <div id="root"></div>
-    <script type="text/babel" src="/strategy/griffins-strategy.jsx"></script>
-    <script type="text/babel">
+    <script src="/strategy/griffins-strategy.js"></script>
+    <script>
       const root = ReactDOM.createRoot(document.getElementById('root'));
-      root.render(React.createElement(App));
+      root.render(React.createElement(window.App));
     </script>
   </body>
 </html>

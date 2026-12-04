@@ -28,6 +28,17 @@ await app.register(fastifyStatic, {
   prefix: "/"
 });
 
+// Vendored third-party scripts carry their version in the file name, so they never change in
+// place and can be cached for a year. Everything else under public/ keeps the default caching.
+await app.register(fastifyStatic, {
+  root: path.join(publicDir, "vendor"),
+  prefix: "/vendor/",
+  decorateReply: false,
+  index: false,
+  maxAge: "365d",
+  immutable: true
+});
+
 await app.register(apiRoutes, { prefix: "/api" });
 await app.register(teamRoutes, { prefix: "/api" });
 await app.register(matchRoutes, { prefix: "/api" });

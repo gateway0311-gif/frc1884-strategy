@@ -65,6 +65,23 @@ For `main`-based production deploys, use:
 cd /srv/frc1884-strategy && ./scripts/deploy-jpclawhq-main.sh
 ```
 
+### Strategy bundle
+
+`npm run build` also compiles `public/strategy/griffins-strategy.jsx` into
+`public/strategy/griffins-strategy.js` (esbuild, `--format=iife`). The file is generated and git-ignored, so a
+deploy overwrites it and `git pull` never conflicts with it.
+
+If someone has hand-edited tracked files in the production checkout (for example `public/strategy/index.html`
+or `griffins-strategy.jsx`), `git pull --ff-only` refuses to run and the deploy stops with
+"Your local changes ... would be overwritten". Check `git status` on the server first. If those edits are
+superseded by the commit being deployed, set them aside and deploy again:
+
+```bash
+cd /srv/frc1884-strategy && git status --short
+git stash push -- public/strategy/griffins-strategy.jsx public/strategy/index.html
+./scripts/deploy-jpclawhq-main.sh
+```
+
 ## Local publish step
 
 Push updates from your local machine with:

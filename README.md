@@ -16,6 +16,16 @@ npm install
 npm run dev
 ```
 
+The Strategy page (`/strategy`) is React written in JSX (`public/strategy/griffins-strategy.jsx`) and is
+precompiled with esbuild into `public/strategy/griffins-strategy.js`, which is what the page loads. That
+file is generated and git-ignored. `npm run dev` and `npm run build` both create it. If you edit the JSX
+while the dev server is running, rebuild it with `npm run build:strategy` (add `-- --watch` to keep
+rebuilding on save).
+
+The third-party scripts the page uses (Tailwind, React, ReactDOM, lucide-react) are vendored in
+`public/vendor/` at exact versions, so `/strategy` makes no requests to outside hosts. See
+`public/vendor/README.md` for sources, checksums and how to update them.
+
 The app serves:
 
 - frontend: `http://localhost:3000/`

@@ -1,0 +1,2 @@
+# Third-party code copied in as-is; keep it out of diffs and language stats.
+public/vendor/** linguist-vendored linguist-generated=true
